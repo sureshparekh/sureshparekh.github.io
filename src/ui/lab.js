@@ -1,0 +1,2 @@
+// A labelled slider, shared by the explorers.
+export const slider = (key, label, min, max, step, color, value = min) => `<label class="ctl"><span>${color ? `<i style="background:${color}"></i>` : ""}${label}<b data-out="${key}"></b></span><input type="range" class="slider" data-in="${key}" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label.replace(/<[^>]+>/g, "")}"></label>`;

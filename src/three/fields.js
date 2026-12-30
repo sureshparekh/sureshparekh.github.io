@@ -1,16 +1,38 @@
-export const lpmJS = logAge => Math.pow(Math.max(Math.pow(10, logAge - 6), 0.3) / 3, -0.75);
+import { lightV } from "../physics/light.js";
+
+export const lpmJS = lightV; // V-band light per solar mass
 
 const F = [];
 const add = (group, key, label, o) => F.push({ group, key, label, ...o });
 
-add("Overview", "composite", "True colour", {
-  mode: "composite",
-  note: "Starlight coloured by age, Hα from H II regions in red, AGN-ionised [O III] in blue, dust from the gas column",
-  stars: `float L = pow(10.0, aM - 5.0) * lpm(aAge); acc = vec4(ageColor(aAge) * L, 0.0);`,
+// The sky in one waveband: `av` scales the visual extinction to that band, `nuc` lights the parts of the nucleus model
+// (inner narrow lines, broad lines, jet), `disk` the accretion disk, `legend` names the colours.
+const band = (key, label, o) => add("Wavelength", key, label, { mode: "composite", band: true, ...o });
+band("composite", "True colour", {
+  range: "4000-7000 Å", av: 1, avc: [0.8, 1.0, 1.28], nuc: [1, 1, 0.03], disk: 1, want: { stars: [0.9, 0.14], gas: [0.985, 0.3] }, together: true,
+  legend: [["#9fb8ff", "young stars"], ["#ffd29a", "old stars"], ["#ff4f6a", "Hα"], ["#4fb0ff", "[O III]"]],
+  note: "Starlight coloured by age, Hα from H II regions in red, AGN-ionised [O III] in blue, dimmed by dust.",
+  stars: `acc = vec4(ageColor(aAge) * pow(10.0, aM - 5.0) * youth(aAge), 0.0);`,
   gas: `float ha = pow(10.0, aHa - 38.0), o3 = pow(10.0, aO3 - 38.0);
-        float ob = aCls > 0.5 && aCls < 1.5 ? 1.1 : 0.12;
-        acc = vec4(vec3(1.0, 0.24, 0.34) * ha * 0.2 + vec3(0.25, 0.62, 1.0) * o3 * ob, pow(10.0, aM - 4.0) * pow(10.0, aZ));`,
+        acc = vec4(vec3(1.0, 0.24, 0.34) * ha * 0.14 + vec3(0.25, 0.62, 1.0) * o3 * (aCls == 1.0 ? 1.1 : 0.12), 0.0) * (aCls == 1.0 ? abs(uLift) : step(0.0, uLift) * mix(0.3, 1.0, 1.0 / max(1.0, abs(uLift))));`,
 });
+band("xray", "X-ray", {
+  range: "0.3-8 keV", av: 0.09, avc: [1.9, 1.0, 0.35], nuc: [0, 0.5, 0.5], disk: 2, want: { stars: [0.997, 0.2], gas: [0.93, 0.26] },
+  legend: [["#ff7a5c", "3 million K"], ["#7fd0a8", "10 million K"], ["#6f9bff", "hotter"], ["#ffffff", "binaries"]],
+  note: "Gas heated above a million degrees by supernovae and the black hole's wind, with X-ray binaries as points.",
+  stars: `float b = hash(float(gl_VertexID) * 0.731); bool yg = aAge < 8.0; acc = vec4(vec3(0.8, 0.9, 1.0) * (b > (yg ? 0.985 : 0.9985) ? pow(10.0, aM - 5.0) * (yg ? 8.0 : 0.6) : 0.0), 0.0); aH = 0.004;`,
+  gas: `float t = aT - 6.0; vec3 c = vec3(exp(-t * t * 5.0), exp(-(t - 0.75) * (t - 0.75) * 6.0), smoothstep(0.8, 1.6, t)) + 0.12;
+        acc = vec4(aX > 26.0 ? c * pow(10.0, aX - 36.0) : vec3(0.0), 0.0); aH *= 1.3;`,
+});
+band("radio", "Radio", {
+  range: "21 cm to 1 mm", av: 0, avc: [0, 0, 0], nuc: [0, 0, 1], disk: 0, want: { stars: [0.98, 0.07], gas: [0.92, 0.2] },
+  legend: [["#4fb7c9", "atomic gas, 21 cm"], ["#f3a24f", "molecular gas, CO"], ["#c8a2ff", "jet and supernova remnants"]],
+  note: "Cold gas in the 21 cm line and in CO, with synchrotron light from supernova remnants and the jet. Dust has no effect.",
+  stars: `acc = vec4(aAge > 6.5 && aAge < 7.6 ? vec3(0.72, 0.55, 1.0) * pow(10.0, aM - 5.0) : vec3(0.0), 0.0); aH = max(aH, 0.06);`,
+  gas: `float mol = smoothstep(0.9, 1.7, aN), cold = 1.0 - smoothstep(3.9, 4.15, aT); acc = vec4(mix(vec3(0.16, 0.62, 0.72), vec3(1.0, 0.56, 0.18) * 1.5, mol) * cold * pow(10.0, aM - 4.0), 0.0);`,
+});
+
+export const BANDS = F.filter(f => f.band);
 
 const S = "Stellar populations";
 add(S, "mstar", "Stellar mass surface density", {
@@ -90,7 +112,7 @@ add(G, "s_o3", "[O III] velocity dispersion", {
 });
 add(G, "ew_ha", "Hα equivalent width", {
   mode: "ewlog", cmap: "viridis", label2: "log EW(Hα) [Å]", range: [-0.5, 2.8],
-  stars: `acc = vec4(0.0, pow(10.0, aM - 5.0) * lpm(aAge) * 1.1e-1, 0.0, 0.0);`,
+  stars: `acc = vec4(0.0, pow(10.0, aM - 5.0) * lpm(aAge) * 0.9e-1, 0.0, 0.0);`,
   gas: `acc = vec4(pow(10.0, aHa - 38.0), 0.0, 0.0, 0.0);`,
 });
 add(G, "mgas", "Gas mass surface density", {

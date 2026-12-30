@@ -1,0 +1,9 @@
+// Checks the star library against known values: node tests/stars.test.mjs
+import { readFileSync } from "node:fs";
+import { decodeSpectra } from "../src/physics/ssp.js";
+let bad = 0; const near = (t, v, a, b) => { const ok = v >= a && v <= b; if (!ok) bad++; console.log(`${ok ? "ok " : "BAD"} ${t}: ${+v.toPrecision(4)} (${a} to ${b})`); }, J = f => JSON.parse(readFileSync(f, "utf8")), B = f => { const b = readFileSync(f); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); };
+const S = decodeSpectra(J("public/data/spectra.json"), B("public/data/spectra.bin")), sun = S.mh.indexOf(0), at = a => S.logAge.indexOf(a), mean = (f, a, b, u = () => 1) => { let s = 0, n = 0; S.lam.forEach((l, i) => { if (l >= a && l <= b) { s += f[i] * u(l); n++; } }); return s / n; }, d4 = f => mean(f, 4000, 4100, l => l * l) / mean(f, 3850, 3950, l => l * l), ml = f => 5.16e29 / mean(f, 5050, 5950);
+near("size of the files", S.meta.rows.length, S.logAge.length * S.mh.length, S.logAge.length * S.mh.length);
+near("ionising photons at 1 Myr, log per solar mass", S.logQ(0, sun), 46.4, 46.9); near("4000 A break at 10 Gyr", d4(S.row(at(10), sun)), 1.8, 2.3); near("4000 A break at 100 Myr", d4(S.row(at(7.9), sun)), 1, 1.25); near("break is weaker with few metals", d4(S.row(at(10), 0)), 1.2, 1.5); near("mass formed per light at 10 Gyr", ml(S.row(at(10), sun)), 4.5, 7.5);
+const M = J("public/data/stars.json"), z = M.mh.indexOf(0), i = M.grid[z].findIndex(g => g[0] === 5750 && g[1] === 4.5), u = new Uint16Array(B(`public/data/stars-${z}.bin`), i * M.n * 2, M.n), [lo, hi] = M.rows[z][i]; let V = 0, n = 0; u.forEach((v, k) => { const l = M.l0 * Math.exp(k * M.dv / 299792.458); if (l > 5400 && l < 5600) { V += 10 ** (lo + v / 65535 * (hi - lo)); n++; } }); near("Sun-like star at 5500 A, 1e29 erg/s/A", V / n * 3.828e33 / 1e29, 5, 5.4);
+process.exit(bad ? 1 : 0);

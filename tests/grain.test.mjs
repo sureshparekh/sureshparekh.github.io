@@ -1,0 +1,6 @@
+// Checks the dust model against known results: node tests/grain.test.mjs
+import { mie, curve, milky, table } from "../src/physics/mie.js";
+let bad = 0; const near = (t, v, want, tol) => { const ok = Math.abs(v - want) <= tol; if (!ok) bad++; console.log(`${ok ? "ok " : "BAD"} ${t}: ${v.toFixed(4)} (${want} ± ${tol})`); };
+near("Bohren & Huffman sample, x 5.213, m 1.55: Q_ext", mie(2 * Math.PI * 0.525 / 0.6328, 1.55, 0)[0], 3.10543, 1e-3); near("no absorption: Q_sca equals Q_ext", mie(3, 1.5, 0)[1] / mie(3, 1.5, 0)[0], 1, 1e-6); near("a big sphere casts twice its shadow", mie(400, 1.5, 0.1)[0], 2, 0.06); near("small limit joins the full solution", mie(0.000999, 1.7, 0.03)[0] / mie(0.001001, 1.7, 0.03)[0], 1, 0.01);
+const t = performance.now(); table(); console.log(`table ${(performance.now() - t).toFixed(0)} ms`); const c = curve({ a0: 0.005, a1: 0.25, p: 3.5, sil: 0.55 });
+near("Mathis, Rumpl & Nordsieck (1977) mixture: R_V", c.rv, 3.1, 0.5); near("K band", c.at(2.2), milky(2.2), 0.05); near("2175 A bump over the Milky Way's", c.at(0.2175) / milky(0.2175), 1, 0.3); near("far ultraviolet, 1500 A", c.at(0.15) / milky(0.15), 1, 0.3); near("small grains redden more: R_V", curve({ a0: 0.005, a1: 0.1, p: 3.5, sil: 0.55 }).rv, 1.6, 0.6); console.log("large grains R_V", curve({ a0: 0.1, a1: 1, p: 3.5, sil: 0.55 }).rv.toFixed(2)); process.exit(bad ? 1 : 0);

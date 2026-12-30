@@ -1,8 +1,7 @@
 name: Deploy to GitHub Pages
 
+# The site is served from the gh-pages branch, built locally. This workflow only runs when started by hand.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

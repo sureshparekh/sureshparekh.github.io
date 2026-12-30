@@ -12,7 +12,7 @@ export function researchPage() {
     <section class="wrap r-hero">
       <div class="label">Research</div>
       <h1>Tools for reading galaxies from their spectra.</h1>
-      <p class="lede">${PROFILE.bio[1]}</p>
+      <p class="lede">${PROFILE.bio[2]}</p>
     </section>
     <section class="wrap section" style="padding-top:40px">
       ${RESEARCH.map(r => `
