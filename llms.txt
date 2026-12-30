@@ -1,0 +1,100 @@
+# Suresh Parekh
+
+> Suresh Parekh is a PhD candidate in astrophysics at the Universidade Federal do Rio Grande do Sul (UFRGS) in Porto Alegre, Brazil. He works on active galactic nuclei (AGN) and develops BRAIN, a stellar population fitting code for spectra and IFU datacubes. His website hosts an interactive 3D AGN simulation: an N-body model of a Seyfert galaxy you can rotate, map and take spectra of.
+
+## Pages
+
+- [Home](https://sureshparekh.github.io/): Official website of Suresh Parekh, astrophysicist and PhD candidate at UFRGS, Brazil. Also known as The Indian Astrophysicist. Research, publications, CV and profiles.
+- [Explore](https://sureshparekh.github.io/explore/): Follow light from a simulated galaxy to its spectrum: an interactive astrophysics story by Suresh Parekh, with a 3D Seyfert galaxy and live spectral fitting.
+- [Galaxy](https://sureshparekh.github.io/explore/galaxy/): Fly through a 3D simulation of a Seyfert galaxy, from its spiral arms to the outflow, dusty torus and broad-line region, map its stars and gas, and take a spectrum anywhere you click.
+- [Starprint](https://sureshparekh.github.io/explore/starprint/): Change a star's temperature, gravity and metals and see its spectrum change live, element by element, from hot O stars to cool M dwarfs.
+- [Grain](https://sureshparekh.github.io/explore/grain/): Choose the size and material of dust grains and see how they block and redden starlight, computed live with Mie theory and compared with the Milky Way.
+- [Glow](https://sureshparekh.github.io/explore/glow/): Light a gas cloud with hot stars or an active nucleus and see its temperature, its emission lines and its place on the BPT diagram, computed live.
+- [Redshift](https://sureshparekh.github.io/explore/redshift/): Move a galaxy from today to redshift 14 and see its spectrum stretch from Hubble's range into Webb's, with its age, distance and size on the sky.
+- [Lightpath](https://sureshparekh.github.io/explore/lightpath/): Follow light through a spectrograph. Change the telescope, slit, grating and camera, and see the resolving power, wavelength coverage and the spectrum on the detector.
+- [Unmix](https://sureshparekh.github.io/explore/unmix/): Learn how full spectral fitting works. Separate a galaxy spectrum into stars, nebular continuum and emission lines, and fit each line with one or more Gaussians, by hand or with a live fit.
+- [Black hole](https://sureshparekh.github.io/explore/black-hole/): Change the spin, mass, feeding and viewing angle of a black hole and see its accretion disk through bent light, with its temperature and spectrum, computed live.
+- [Rotation](https://sureshparekh.github.io/explore/rotation/): Tilt a spinning galaxy, change its stars and dark matter, and see the rotation curve, the velocity field and the shape of its hydrogen line change live.
+- [Lifetimes](https://sureshparekh.github.io/explore/lifetimes/): Form millions of stars at once or over time, let them age, and see the spectrum of a galaxy change with age, metals and dust, from published star spectra.
+- [Unified model](https://sureshparekh.github.io/explore/unified-model/): Turn an active galactic nucleus and watch its broad lines disappear behind the dusty torus, then weigh its black hole with reverberation mapping.
+- [Telescopes](https://sureshparekh.github.io/explore/telescopes/): Turn sixteen real telescopes around in 3D, compare their mirrors, and see how sharply each one images a pair of stars through the air, with adaptive optics or in space. By Suresh Parekh.
+- [Observe](https://sureshparekh.github.io/explore/observe/): Choose the telescope, exposure, resolving power, seeing and moonlight, and see when a galaxy's faint outflow can be told apart from the noise.
+- [Datacube](https://sureshparekh.github.io/explore/datacube/): Slice through a datacube of a simulated Seyfert galaxy by wavelength, take a spectrum at any point, and see maps of velocity, emission lines, stellar age and dust.
+- [Research](https://sureshparekh.github.io/research/): Research by Suresh Parekh: BRAIN, a stellar population fitting code for spectra and IFU datacubes, spectral fitting of JWST Little Red Dots, publications and academic background.
+- [CV](https://sureshparekh.github.io/cv/): Curriculum vitae of Suresh Parekh, PhD candidate in astrophysics at UFRGS, Porto Alegre, Brazil: education, research experience and publications.
+
+## About
+
+- I'm Suresh Parekh, an astrophysicist and PhD candidate at UFRGS in Porto Alegre, Brazil, working on active galaxies and the stars around their nuclei.
+- I also share astronomy with a wider audience as The Indian Astrophysicist on YouTube and Instagram.
+- I'm developing BRAIN, our stellar population fitting code for spectra and IFU datacubes, and I'm building other tools for spectral fitting in the optical and near-infrared.
+- Before Brazil I worked on radio halos in galaxy clusters, observational cosmology and pulsar timing, at NRAO, GLA University and IUCAA.
+- Outside research papers, I discovered the asteroid 2020 HS24 as a NASA Citizen Scientist, founded the Astronomica astronomy club, co-founded the STEM magazine Infinoscope, and have talked about Indian space missions on TV news channels.
+- Away from the science I just like coding. Most of it ends up as slightly crazy simulations built for fun, and the galaxy at the top of this page is one of them.
+
+## Research
+
+- BRAIN: Our stellar population fitting code for spectra and IFU datacubes. It recovers star-formation histories, metallicities, dust and emission-line properties, spaxel by spaxel.
+- Little Red Dots: Multi-component spectral synthesis of stacked JWST/NIRSpec PRISM spectra of 78 Little Red Dots, with a starburst, a black hole star and an AGN component and four stellar population libraries. The fits support an evolutionary sequence from a black hole star to a typical AGN.
+- Globular clusters in the near-infrared: Full spectral fitting of SOAR/TripleSpec4 spectra of 31 globular clusters in Centaurus A with six stellar population libraries, cross-validated with optical indices. The ages differ by 3 to 5 Gyr between libraries, a direct test of near-infrared stellar population models.
+- Blowing Star Formation Away in AGN Hosts: Stellar population fits of JWST/NIRSpec IFU datacubes of nearby AGN, revealing recent circumnuclear star formation and central drops in stellar metallicity. I am a co-author of Paper V and lead the follow-up study.
+- Radio, X-ray and cosmology: Radio halos and relics in galaxy clusters (NRAO), cosmology in modified gravity with Bayesian MCMC, neural networks and simulation-based inference on H(z), BAO and Pantheon data (GLA University, 13 refereed papers), Vela pulsar timing (IUCAA) and X-ray to radio offsets in quasars with Chandra (M.Sc. thesis).
+
+## The interactive AGN simulation
+
+- What it is: a gravity and gas-flow simulation of a disk galaxy, refined in steps towards the black hole, with 2.9 million star particles and almost a million gas particles, shown as a snapshot. Globular clusters, dusty torus, broad-line clouds, jet and accretion disk are models placed inside it.
+- What you can do: rotate it in 3D, switch between 32 maps (stellar age, metallicity, mass, star formation, H-alpha, [O III], [N II], velocities, dust, BPT class), and click anywhere for an aperture spectrum with stellar populations, emission lines, nebular continuum and AGN light.
+- Seyfert 1 or 2: the AGN type follows the viewing angle, as in the unified model.
+
+## Frequently asked questions
+
+### What is Suresh Parekh known for?
+
+Developing BRAIN, a stellar population fitting code for spectra and IFU datacubes, and co-authoring papers on active galaxies, Little Red Dots and cosmology. Suresh also discovered the asteroid 2020 HS24 as a NASA Citizen Scientist.
+
+### Who is The Indian Astrophysicist?
+
+The Indian Astrophysicist is the name Suresh Parekh uses on YouTube and Instagram to explain astronomy without heavy equations or jargon.
+
+### Where did Suresh Parekh study?
+
+B.Sc. in Physics at St. Xavier's College, Ahmedabad, M.Sc. in Physics at Savitribai Phule Pune University, and since 2025 a PhD in Physics (Astrophysics) at UFRGS.
+
+### What is an active galactic nucleus (AGN)?
+
+An AGN is the centre of a galaxy where a supermassive black hole is accreting gas and shines as brightly as, or brighter than, all the stars of its host. Seyfert galaxies and quasars are both AGN; quasars are the most luminous ones.
+
+### What is a Seyfert galaxy?
+
+A Seyfert galaxy is usually a spiral galaxy with a moderately luminous AGN. Its spectrum shows strong high-ionisation emission lines such as [O III] 5007. Type 1 Seyferts also show broad Balmer lines from gas close to the black hole; type 2 Seyferts show only narrow lines.
+
+### Why do Seyfert 1 and Seyfert 2 galaxies look different?
+
+In the unified model they are the same kind of object seen from different angles. Looking down the ionisation cones you see the accretion disk and the broad-line region (type 1); from the side a dusty torus hides them (type 2). In this simulation the type changes as you rotate the galaxy.
+
+### How was this AGN simulation made?
+
+It is a gravity and gas-flow simulation of a disk galaxy, refined in steps towards the black hole and shown as a snapshot after about 310 million years, with 2.9 million star particles and almost a million gas particles. The globular clusters, dusty torus, broad-line clouds, jet and accretion disk are models placed inside it. Spectra are computed in the browser.
+
+### What can I measure in the interactive model?
+
+Twenty-nine projected maps, including stellar age, mass and metallicity, star formation, H-alpha and [O III] emission, gas and stellar velocities, dust and BPT classification, plus a spectrum through any aperture with its stellar populations, emission lines, nebular continuum and AGN light.
+
+### What is BRAIN?
+
+BRAIN is a stellar population fitting code for spectra and IFU datacubes, developed by Suresh Parekh at UFRGS. It recovers star-formation histories, metallicities, dust and emission-line properties.
+
+### Who is Suresh Parekh?
+
+Suresh Parekh is a PhD candidate in astrophysics at the Universidade Federal do Rio Grande do Sul (UFRGS) in Porto Alegre, Brazil. He works on active galaxies and develops tools for spectral fitting in the optical and near-infrared.
+
+## Profiles
+
+- Email: mailto:suresh.parekh@ufrgs.br
+- GitHub: https://github.com/sureshparekh
+- Google Scholar: https://scholar.google.com/citations?user=E2m8pzwAAAAJ&hl=en
+- ORCID: https://orcid.org/0009-0008-5705-2908
+- NASA ADS: https://ui.adsabs.harvard.edu/search/q=orcid%3A%220009-0008-5705-2908%22&sort=date%20desc%2C%20bibcode%20desc&p_=0
+- LinkedIn: https://www.linkedin.com/in/suresh-parekh-a627191a1
+- YouTube: https://www.youtube.com/@TheIndianAstrophysicist
+- Instagram: https://www.instagram.com/theindianastrophysicist/

@@ -1,0 +1,1 @@
+var e=(e,t,n,r,i,a,o=n)=>`<label class="ctl"><span>${a?`<i style="background:${a}"></i>`:``}${t}<b data-out="${e}"></b></span><input type="range" class="slider" data-in="${e}" min="${n}" max="${r}" step="${i}" value="${o}" aria-label="${t.replace(/<[^>]+>/g,``)}"></label>`;export{e as t};
